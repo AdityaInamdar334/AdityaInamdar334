@@ -25,6 +25,19 @@ I build reproducible deep learning implementations, hardware-level inference ben
 | **[RTX 3060 6 GB OCR / Document Parsing Series](https://github.com/AdityaInamdar334/Deep-Learning-Implementations/tree/main/dots_ocr_lab)** | **21** labs · **26** models · **4,772** measured runs | Standardized parity + hard-suite leaderboard; caught & fixed upstream KV-cache, SigLIP2 `uint8`, and ViT RoPE bugs |
 | **[RTX 3060 6 GB ASR & Audio Leaderboard](https://github.com/AdityaInamdar334/Deep-Learning-Implementations/tree/main/asr_benchmark_lab)** | **30** open-weight models · **11** architectures · **2,880** runs | 6-failure-mode real-speech benchmark (`27.1M → 4.7B`: Audio-LLMs, FastConformer, Whisper, SeamlessM4T, CTC) |
 | **[Production AI & Evaluation Systems](#featured-projects)** | Full-stack RAG, Voice, Agent Eval, Medical AI | End-to-end systems with hybrid retrieval, SymPy/LLM-judge verification, and CI/CD regression gates |
+| **[Open-Source Contributions](#open-source-contributions)** | `huggingface/peft`, `huggingface/trl`, `pydantic/pydantic-ai`, `vllm` | Upstream bug-hunting, minimal reproducers, and tested fixes (see active issues & branches below) |
+
+---
+
+## Open-Source Contributions
+
+| Repository | Issue / Analysis | Status | Fix Branch |
+| :--- | :--- | :--- | :--- |
+| **[huggingface/peft](https://github.com/huggingface/peft)** | **[#4410](https://github.com/huggingface/peft/issues/4410)** — `Linear.get_delta_weight()` ignores `lora_variant`, returning zeros for Bayesian-LoRA and dropping `lora_diag` for KASA | Open · independently confirmed · awaiting `/peft-triage approved` | [fix/lora-variant-get-delta-weight](https://github.com/AdityaInamdar334/peft/tree/fix/lora-variant-get-delta-weight) |
+| **[huggingface/trl](https://github.com/huggingface/trl)** | **[#9336](https://github.com/huggingface/trl/issues/9336)** — `_Grader.grade` stalls for full 30s `GRADE_TIMEOUT` when the `math-verify` subprocess crashes mid-call | Open · awaiting maintainer triage | [fix/accuracy-reward-grader-eof](https://github.com/AdityaInamdar334/trl/tree/fix/accuracy-reward-grader-eof) |
+| **[pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai)** | **[#20925](https://github.com/pydantic/pydantic-ai/issues/20925#issuecomment-8243356826)** — Reproduced `allowed_domains=[]` and flagged matching `blocked_domains=[]` filter-drop bug in OpenAI Responses & Groq | Confirmed `p:2-high` by triage bot (bot handling PR) | [fix/web-search-empty-domain-filters](https://github.com/AdityaInamdar334/pydantic-ai/tree/fix/web-search-empty-domain-filters) |
+
+Also actively forked and exploring **[vllm-project/vllm](https://github.com/AdityaInamdar334/vllm)** (inference serving & multimodal pipelines).
 
 ---
 
@@ -141,8 +154,8 @@ End-to-end medical AI platform for multi-label chest X-ray classification across
 | Domain | Technologies |
 | :--- | :--- |
 | **Languages** | Python, TypeScript, JavaScript, C/C++, Java, SQL, Lean 4 |
-| **ML, LLMs & Inference** | PyTorch, Hugging Face Transformers, MLX, bitsandbytes (NF4/INT8), CUDA, Triton, llama.cpp, ONNX Runtime, Faster-Whisper, Silero VAD, LoRA, DPO, RL, SymPy |
-| **RAG, Agents & Evaluation** | LangChain, FAISS, ChromaDB, Okapi BM25, Pydantic v2, Weights & Biases, NVIDIA NIM, OpenAI / Gemini APIs |
+| **ML, LLMs & Inference** | PyTorch, Hugging Face Transformers, PEFT, TRL, vLLM, MLX, bitsandbytes (NF4/INT8), CUDA, Triton, llama.cpp, ONNX Runtime, Faster-Whisper, Silero VAD, LoRA, DPO, RL, SymPy |
+| **RAG, Agents & Evaluation** | Pydantic AI, LangChain, FAISS, ChromaDB, Okapi BM25, Pydantic v2, Weights & Biases, NVIDIA NIM, OpenAI / Gemini APIs |
 | **Backend & Infrastructure** | FastAPI, Docker, PostgreSQL, Redis, WebSockets, AWS, GCP, Linux, GitHub Actions, Vercel, Render |
 | **Frontend** | React, Next.js, React Native, Tailwind CSS, React Flow, Recharts, Streamlit |
 
